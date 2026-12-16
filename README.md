@@ -13,7 +13,8 @@ A fully functional cafe point-of-sale and restaurant management system built wit
 | `db.js`      | Data layer — calls the PHP API, seed data, and business logic |
 | `api/`       | PHP API — `store.php` (reads/writes the tables), `login.php` (staff login), `config.php` (MySQL connection settings) |
 | `database/schema.sql` | Creates the `bloom_brew_pos` database, its tables, and the default staff accounts |
-| `start-server.bat` | Starts the local PHP server at http://localhost:8000 |
+| `start-server.bat` | Starts the PHP built-in server at http://127.0.0.1:8000 (alternative to XAMPP Apache) |
+| `.htaccess`  | Apache settings — blocks non-website files when served from XAMPP |
 | `script.js`  | Application logic — navigation, cart, checkout, rendering, and all feature handlers |
 | `images/`    | Product photos, logo, favicon, and SVG icons |
 
@@ -233,7 +234,14 @@ Requires **XAMPP** (PHP + MySQL).
 1. Open the **XAMPP Control Panel** and start **MySQL**.
 2. Create the database — in phpMyAdmin (http://localhost/phpmyadmin) use the **Import** tab on `database/schema.sql`, or run:
    `C:\xampp\mysql\bin\mysql.exe -u root < database\schema.sql`
-3. Double-click **`start-server.bat`** and open **http://localhost:8000**.
+3. Open the app — either way works:
+   - **XAMPP Apache (recommended):** start **Apache** in the XAMPP Control Panel and open **http://localhost/bloom-and-brew/**.
+     One-time setup — link the project into `htdocs` (run in Command Prompt):
+     `mklink /J C:\xampp\htdocs\bloom-and-brew C:\Users\User\Bloom-and-Brew_Cafe`
+     (`.htaccess` blocks `.git`, `database/`, docs and other non-website files from being served.)
+   - **PHP built-in server:** double-click **`start-server.bat`** and keep its window open; it opens **http://127.0.0.1:8000**.
+
+   Do not use VS Code's *Go Live* button — it cannot run PHP.
 4. Log in with a default account:
 
 | Username  | Password     | Role    |

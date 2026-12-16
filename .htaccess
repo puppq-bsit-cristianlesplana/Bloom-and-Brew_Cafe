@@ -1,0 +1,19 @@
+# Bloom & Brew Cafe POS — Apache (XAMPP) settings
+# Only the website itself (index.html, css, js, images, api/*.php) is served.
+# Project files that are not part of the website are blocked.
+
+Options -Indexes
+DirectoryIndex index.html
+
+# Block git data, database scripts, docs and helper files
+RedirectMatch 404 /\.git
+RedirectMatch 404 /database/
+RedirectMatch 404 /\.vscode/
+<FilesMatch "\.(md|docx|bat|sql|yml|log)$|^\.(gitignore|htaccess)$">
+    Require all denied
+</FilesMatch>
+
+# config.php only holds settings; it is included by the other API files
+<Files "config.php">
+    Require all denied
+</Files>
